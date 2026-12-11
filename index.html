@@ -1,0 +1,981 @@
+
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اكتشف مصر | بوابتك للسياحة والتجارب الفريدة</title>
+    
+    <!-- =====================================================================
+         1. الخطوط وأدوات التصميم (FONTS & TAILWIND CSS)
+         ===================================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب السريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- أيقونات FontAwesome لإثراء الواجهة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- =====================================================================
+         2. إعدادات الهوية البصرية ومتغيرات الألوان (THEME CONFIGURATION)
+         ملاحظة للمطور: يمكنك تغيير ألوان الموقع بالكامل من هنا بسهولة
+         ===================================================================== -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        nile: {
+                            DEFAULT: '#0F2942', // الأزرق النيلي العميق (اللون الأساسي)
+                            light: '#1B436B',
+                            dark: '#091929'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37', // الذهبي الفرعوني الدافئ (لون التمييز)
+                            hover: '#B89427',
+                            light: '#F5E7B8'
+                        },
+                        turquoise: {
+                            DEFAULT: '#008080', // فيروزي البحر الأحمر
+                            light: '#1CA39E'
+                        },
+                        ivory: '#FAF8F5' // خلفية عاجية دافئة مريحة للعين
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* متغيرات CSS إضافية لسهولة التخصيص المستقبلي */
+        :root {
+            --primary-nile: #0F2942;
+            --accent-gold: #D4AF37;
+            --accent-turquoise: #008080;
+            --bg-ivory: #FAF8F5;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-ivory);
+            color: #1E293B;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تأثير زجاجي أنيق للقائمة العلوية */
+        .glass-nav {
+            background: rgba(15, 41, 66, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* خلفية القسم الرئيسي (Hero) مع تدرج لوني */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(15, 41, 66, 0.7), rgba(15, 41, 66, 0.85)), 
+                              url('https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* حركة ناعمة للبطاقات */
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(15, 41, 66, 0.12), 0 8px 10px -6px rgba(15, 41, 66, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-nile">
+
+    <!-- =====================================================================
+         3. شريط التنقل العلوي (STICKY NAVIGATION BAR)
+         ===================================================================== -->
+    <header class="fixed top-0 w-full z-50 glass-nav border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-amber-600 flex items-center justify-center text-nile font-bold text-xl shadow-lg group-hover:scale-105 transition">
+                        <i class="fa-solid fa-ankh"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-2xl text-white tracking-wide block leading-none">اكتشف مصر</span>
+                        <span class="text-xs text-gold tracking-widest uppercase">Discover Egypt</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden md:flex items-center gap-8 text-white/90 font-medium">
+                    <a href="#destinations" class="hover:text-gold transition">الوجهات السياحية</a>
+                    <a href="#regions" class="hover:text-gold transition">أقاليم مصر</a>
+                    <a href="#planner" class="hover:text-gold transition">مخطط الرحلات</a>
+                    <a href="#hidden-gems" class="hover:text-gold transition">مصر الخفية</a>
+                    <a href="#essentials" class="hover:text-gold transition">دليل السائح</a>
+                    <a href="hgy.html" class="hover:text-gold transition">شارك التجروبة</a>
+                </nav>
+
+                <!-- أزرار الإجراءات (تغيير اللغة + خطتي المحفوظة) -->
+                <div class="flex items-center gap-3">
+                    <!-- زر خطتي المحفوظة (عداد تفاعلي) -->
+                    <button onclick="App.toggleSavedModal()" class="relative p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="الأماكن المحفوظة">
+                        <i class="fa-solid fa-bookmark text-gold"></i>
+                        <span id="saved-count" class="absolute -top-1.5 -right-1.5 bg-turquoise text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- زر تبديل اللغة (جاهز للتطوير مستقبلاً) -->
+                    <button onclick="App.showNotification('ميزة تعدد اللغات (EN/FR/DE) جاهزة للربط بملفات الترجمة مستقبلاً!')" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-white/20 text-white text-sm hover:border-gold hover:text-gold transition">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>EN</span>
+                    </button>
+
+                    <!-- زر دعوة لاتخاذ إجراء (CTA) -->
+                    <a href="#planner" class="bg-gold hover:bg-gold-hover text-nile font-heading font-bold px-5 py-2.5 rounded-xl shadow-md transition text-sm sm:text-base">
+                        صمم رحلتك
+                    </a>
+
+                    <!-- زر القائمة للموبايل -->
+                    <button id="mobile-menu-btn" onclick="App.toggleMobileMenu()" class="md:hidden p-2 text-white text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-nile-dark border-t border-white/10 px-4 pt-3 pb-6 space-y-3 text-white">
+            <a href="#destinations" onclick="App.toggleMobileMenu()" class="block py-2 hover:text-gold">الوجهات السياحية</a>
+            <a href="#regions" onclick="App.toggleMobileMenu()" class="block py-2 hover:text-gold">أقاليم مصر</a>
+            <a href="#planner" onclick="App.toggleMobileMenu()" class="block py-2 hover:text-gold">مخطط الرحلات</a>
+            <a href="#hidden-gems" onclick="App.toggleMobileMenu()" class="block py-2 hover:text-gold">مصر الخفية</a>
+            <a href="#essentials" onclick="App.toggleMobileMenu()" class="block py-2 hover:text-gold">دليل السائح</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         4. القسم الرئيسي الترحيبي (HERO SECTION)
+         ===================================================================== -->
+    <section class="hero-bg min-h-[88vh] flex items-center pt-28 pb-16 px-4 relative">
+        <div class="max-w-5xl mx-auto text-center text-white space-y-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-gold text-sm font-medium">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>أرض الحضارة، الشمس، والبحر</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
+                اكتشف سحر <span class="text-gold">الحضارة العريقة</span><br class="hidden sm:inline"> وجمال الطبيعة في مصر
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
+                من عظمة الأهرامات ومعابد الأقصر، إلى أعماق البحر الأحمر الساحرة وهدوء الواحات. رحلتك الاستثنائية تبدأ من هنا.
+            </p>
+
+            <!-- شريط الفلترة السريع التفاعلي -->
+            <div class="bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-2xl max-w-3xl mx-auto text-nile">
+                <p class="text-xs font-bold text-gray-500 mb-2 text-right px-2">ما هي تجربتك المفضلة؟ اختر لتصفية الوجهات فوراً:</p>
+                <div class="flex flex-wrap gap-2 justify-center sm:justify-start" id="hero-quick-filters">
+                    <button onclick="App.filterFromHero('all')" class="flex-1 min-w-[110px] py-2.5 px-4 rounded-xl bg-nile text-white font-bold text-sm hover:bg-nile-light transition">
+                        <i class="fa-solid fa-compass ml-1 text-gold"></i> كل الوجهات
+                    </button>
+                    <button onclick="App.filterFromHero('historical')" class="flex-1 min-w-[110px] py-2.5 px-4 rounded-xl bg-ivory hover:bg-gold/20 text-nile font-bold text-sm border border-gray-200 transition">
+                        <i class="fa-solid fa-landmark ml-1 text-amber-600"></i> تاريخية
+                    </button>
+                    <button onclick="App.filterFromHero('beach')" class="flex-1 min-w-[110px] py-2.5 px-4 rounded-xl bg-ivory hover:bg-turquoise/20 text-nile font-bold text-sm border border-gray-200 transition">
+                        <i class="fa-solid fa-umbrella-beach ml-1 text-turquoise"></i> شاطئية
+                    </button>
+                    <button onclick="App.filterFromHero('safari')" class="flex-1 min-w-[110px] py-2.5 px-4 rounded-xl bg-ivory hover:bg-amber-600/20 text-nile font-bold text-sm border border-gray-200 transition">
+                        <i class="fa-solid fa-sun ml-1 text-orange-600"></i> سفاري ومغامرة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. شبكة الوجهات السياحية التفاعلية (INTERACTIVE DESTINATIONS GRID)
+         يتم توليد البطاقات ديناميكياً من مصفوفة البيانات في JavaScript
+         ===================================================================== -->
+    <section id="destinations" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div>
+                <span class="text-turquoise font-bold text-sm tracking-wider uppercase block mb-2">وجهات لا تُنسى</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nile">أبرز الوجهات السياحية في مصر</h2>
+            </div>
+
+            <!-- أزرار الفلترة -->
+            <div class="flex flex-wrap gap-2" id="destination-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2 rounded-xl font-bold text-sm bg-nile text-white transition">الكل</button>
+                <button data-filter="historical" class="filter-btn px-5 py-2 rounded-xl font-bold text-sm bg-white text-nile border border-gray-200 hover:border-nile transition">تاريخية وأثرية</button>
+                <button data-filter="beach" class="filter-btn px-5 py-2 rounded-xl font-bold text-sm bg-white text-nile border border-gray-200 hover:border-nile transition">شواطئ وغوص</button>
+                <button data-filter="safari" class="filter-btn px-5 py-2 rounded-xl font-bold text-sm bg-white text-nile border border-gray-200 hover:border-nile transition">سفاري واستجمام</button>
+            </div>
+        </div>
+
+        <!-- حاوية البطاقات (يتم ملؤها تلقائياً بواسطة JS) -->
+        <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic Cards Rendered Here -->
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. مستكشف أقاليم مصر التفاعلي (EGYPT REGIONS EXPLORER)
+         ===================================================================== -->
+    <section id="regions" class="py-20 bg-nile text-white px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-gold font-bold text-sm block mb-2">تنوع جغرافي مذهل</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">استكشف أقاليم مصر الخمسة</h2>
+                <p class="text-gray-300">اختر الإقليم للتعرف على طقسه، أبرز مدنه، والأنشطة الفريدة التي تنتظرك هناك.</p>
+            </div>
+
+            <!-- أزرار الأقاليم -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="region-tabs">
+                <!-- Dynamic Region Tabs Rendered Here -->
+            </div>
+
+            <!-- لوحة عرض تفاصيل الإقليم المختار -->
+            <div id="region-display" class="bg-nile-light/60 border border-white/10 rounded-3xl p-6 sm:p-10 backdrop-blur-md">
+                <!-- Dynamic Region Details Rendered Here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. مخطط الرحلات الذكي (SMART TRIP PLANNER)
+         ===================================================================== -->
+    <section id="planner" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- نموذج إدخال تفضيلات السائح -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-nile to-nile-dark text-white p-8 sm:p-10">
+                    <div class="inline-flex items-center gap-2 text-gold text-sm font-bold mb-3">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>مساعد التخطيط الذكي</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">صمم جدول رحلتك في ثوانٍ</h2>
+                    <p class="text-gray-300 text-sm mb-8">اختر تفضيلاتك وسنقوم بإنشاء برنامج سياحي مقترح يوم بيوم مع التكلفة التقديرية.</p>
+
+                    <form id="trip-planner-form" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-gold mb-2">مدة الإقامة</label>
+                            <select id="plan-duration" class="w-full p-3.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-gold">
+                                <option value="3" class="text-nile">3 أيام (عطلة سريعة)</option>
+                                <option value="5" selected class="text-nile">5 أيام (رحلة متكاملة)</option>
+                                <option value="7" class="text-nile">7 أيام (استكشاف شامل)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gold mb-2">نمط السياحة المفضل</label>
+                            <select id="plan-style" class="w-full p-3.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-gold">
+                                <option value="historical" class="text-nile">تاريخي وثقافي (القاهرة والأقصر)</option>
+                                <option value="beach" class="text-nile">شواطئ وغوص (البحر الأحمر وسيناء)</option>
+                                <option value="mixed" selected class="text-nile">مزيج بين الحضارة والبحر</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-gold mb-2">مستوى الميزانية</label>
+                            <select id="plan-budget" class="w-full p-3.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-gold">
+                                <option value="budget" class="text-nile">اقتصادي (مغامر ذكي)</option>
+                                <option value="standard" selected class="text-nile">متوسط (راحة ورفاهية متوازنة)</option>
+                                <option value="luxury" class="text-nile">فاخر (فنادق 5 نجوم وتجارب VIP)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gold hover:bg-gold-hover text-nile font-heading font-extrabold text-lg shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-route"></i>
+                            <span>أنشئ خطة رحلتي الآن</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- منطقة عرض النتيجة (البرنامج السياحي) -->
+                <div class="lg:col-span-7 p-8 sm:p-10 bg-ivory/50 flex flex-col justify-center">
+                    <div id="planner-result">
+                        <!-- يتم توليد الجدول هنا ديناميكياً -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. قسم "مصر الخفية" (HIDDEN GEMS)
+         ===================================================================== -->
+    <section id="hidden-gems" class="py-16 px-4 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-turquoise font-bold text-sm block mb-2">للباحثين عن التميز</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-nile mb-3">كنوز مصر الخفية</h2>
+            <p class="text-gray-600">أماكن ساحرة بعيدة عن الزحام التقليدي تمنحك تجربة استكشاف فريدة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="hidden-gems-grid">
+            <!-- Dynamic Hidden Gems Rendered Here -->
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. دليل السائح الذكي ومحول العملات (TRAVEL ESSENTIALS & CURRENCY)
+         ===================================================================== -->
+    <section id="essentials" class="py-20 px-4 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <span class="text-gold font-bold text-sm block mb-2">معلومات تهمك قبل السفر</span>
+                <h2 class="text-3xl font-extrabold text-nile">دليل السائح الذكي</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- بطاقة 1: محول العملات التفاعلي -->
+                <div class="p-6 rounded-2xl bg-ivory border border-gray-200">
+                    <div class="w-12 h-12 rounded-xl bg-turquoise/10 text-turquoise flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-nile mb-2">محول العملات السريع</h3>
+                    <p class="text-xs text-gray-500 mb-3">احسب القيمة التقريبية بالجنيه المصري (EGP)</p>
+                    <div class="space-y-2">
+                        <div class="flex gap-2">
+                            <input type="number" id="currency-amount" value="100" min="1" class="w-2/3 p-2 rounded-lg border border-gray-300 text-sm font-bold">
+                            <select id="currency-type" class="w-1/3 p-2 rounded-lg border border-gray-300 text-sm font-bold bg-white">
+                                <option value="49.5">USD $</option>
+                                <option value="53.2">EUR €</option>
+                                <option value="13.2">SAR ﷼</option>
+                            </select>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-nile text-white text-center font-bold text-sm">
+                            ≈ <span id="currency-result" class="text-gold text-base">4,950</span> جنيه مصري
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة 2: التأشيرة الإلكترونية -->
+                <div class="p-6 rounded-2xl bg-ivory border border-gray-200">
+                    <div class="w-12 h-12 rounded-xl bg-gold/20 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-nile mb-2">التأشيرة والدخول</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        يمكن لمواطني أكثر من 70 دولة الحصول على التأشيرة الإلكترونية (E-Visa) قبل السفر أو عند الوصول في المطارات المصرية بسهولة.
+                    </p>
+                </div>
+
+                <!-- بطاقة 3: أفضل وقت للزيارة -->
+                <div class="p-6 rounded-2xl bg-ivory border border-gray-200">
+                    <div class="w-12 h-12 rounded-xl bg-nile/10 text-nile flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-temperature-half"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-nile mb-2">أفضل وقت للزيارة</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        من <strong>أكتوبر إلى أبريل</strong> للسياحة الثقافية في القاهرة والأقصر وأسوان، وطوال العام للاستمتاع بشواطئ البحر الأحمر.
+                    </p>
+                </div>
+
+                <!-- بطاقة 4: أرقام الطوارئ والمساعدة -->
+                <div class="p-6 rounded-2xl bg-ivory border border-gray-200">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-nile mb-2">أرقام تهمك في مصر</h3>
+                    <ul class="text-sm text-gray-600 space-y-1.5">
+                        <li><strong>شرطة السياحة:</strong> 126</li>
+                        <li><strong>الإسعاف:</strong> 123</li>
+                        <li><strong>النجدة:</strong> 122</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         10. التذييل (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-nile-dark text-white pt-16 pb-8 px-4 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-gold flex items-center justify-center text-nile font-bold text-lg">
+                        <i class="fa-solid fa-ankh"></i>
+                    </div>
+                    <span class="font-heading font-extrabold text-xl">اكتشف مصر</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    منصة سياحية حديثة مصممة بأحدث تقنيات الويب لتعريف العالم بجمال وتنوع المقاصد السياحية المصرية.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gold mb-4">روابط سريعة</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="#destinations" class="hover:text-gold transition">أبرز الوجهات</a></li>
+                    <li><a href="#regions" class="hover:text-gold transition">خريطة الأقاليم</a></li>
+                    <li><a href="#planner" class="hover:text-gold transition">مخطط الرحلات الذكي</a></li>
+                    <li><a href="#essentials" class="hover:text-gold transition">نصائح السفر</a></li>
+                    <li><a href="hgy.html" class="hover:text-gold transition">شارك التجروبة</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-gold mb-4">ملاحظة للمطور (Developer Ready)</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                    هذا القالب مبني بهيكلية بيانات منفصلة (Data-Driven). يمكنك إضافة وجهات جديدة أو ربطه بـ API خارجي عبر تعديل كائن <code class="text-gold">SITE_DATA</code> في الكود البرمجي.
+                </p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-nile flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-nile flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-gold hover:text-nile flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-500 pt-8">
+            © 2026 منصة اكتشف مصر السياحية — صُمم بكل حب لخدمة السياحة في مصر.
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         11. النوافذ المنبثقة التفاعلية (MODALS & TOAST NOTIFICATIONS)
+         ===================================================================== -->
+    <!-- نافذة تفاصيل الوجهة -->
+    <div id="destination-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- نافذة الأماكن المحفوظة (خطتي) -->
+    <div id="saved-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-extrabold text-nile"><i class="fa-solid fa-bookmark text-gold ml-2"></i>وجهاتي المفضلة</h3>
+                <button onclick="App.toggleSavedModal()" class="text-gray-400 hover:text-nile text-2xl">&times;</button>
+            </div>
+            <div id="saved-list" class="space-y-3 max-h-80 overflow-y-auto mb-6"></div>
+            <button onclick="App.toggleSavedModal()" class="w-full py-3 rounded-xl bg-nile text-white font-bold">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast) بديل احترافي لـ alert() -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 z-50 hidden bg-nile text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-3 transition-all">
+        <i class="fa-solid fa-circle-check text-gold text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- =====================================================================
+         12. المنطق البرمجي وقواعد البيانات القابلة للتطوير (MODULAR JAVASCRIPT)
+         ===================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * القسم الأول: قاعدة بيانات الموقع (SITE_DATA)
+         * 💡 للتطوير المستقبلي: يمكنك إضافة أي وجهة جديدة هنا أو استبدال هذا الكائن
+         * باستدعاء fetch() من قاعدة بيانات حقيقية (REST API / Firebase).
+         * ===================================================================
+         */
+        const SITE_DATA = {
+            destinations: [
+                {
+                    id: 'pyramids',
+                    title: 'أهرامات الجيزة وأبو الهول',
+                    region: 'القاهرة الكبرى',
+                    category: 'historical',
+                    categoryLabel: 'تاريخية وأثرية',
+                    bestSeason: 'أكتوبر - أبريل',
+                    rating: '4.9',
+                    image: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=800&q=80',
+                    shortDesc: 'آخر عجائب الدنيا السبع القديمة الباقية، حيث يلتقي عبق التاريخ بعظمة البناء.',
+                    fullDesc: 'تقف أهرامات خوفو وخفرع ومنكاورع شامخة على هضبة الجيزة منذ أكثر من 4500 عام. يمكنك الاستمتاع بجولة بالجمال، زيارة المتحف المصري الكبير القريب، وحضور عرض الصوت والضوء الساحر ليلاً.',
+                    highlights: ['الهرم الأكبر (خوفو)', 'تمثال أبو الهول', 'المتحف المصري الكبير', 'ركوب الجمال عند الغروب']
+                },
+                {
+                    id: 'luxor',
+                    title: 'الأقصر ومعابد الكرنك',
+                    region: 'صعيد مصر',
+                    category: 'historical',
+                    categoryLabel: 'تاريخية وأثرية',
+                    bestSeason: 'نوفمبر - مارس',
+                    rating: '4.9',
+                    image: 'https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=800&q=80',
+                    shortDesc: 'أكبر متحف مفتوح في العالم يضم ثلث آثار الأرض على ضفاف النيل الخالد.',
+                    fullDesc: 'تأخذك الأقصر في رحلة عبر الزمن بين البر الشرقي (معبد الكرنك ومعبد الأقصر) والبر الغربي (وادي الملوك ومعبد حتشبسوت)، مع تجربة لا تُنسى لركوب المنطاد الطائر عند شروق الشمس.',
+                    highlights: ['رحلة المنطاد الطائر', 'معابد الكرنك', 'وادي الملوك', 'كروز نيلي بين الأقصر وأسوان']
+                },
+                {
+                    id: 'dahab',
+                    title: 'دهب والبلو هول',
+                    region: 'جنوب سيناء',
+                    category: 'beach',
+                    categoryLabel: 'شواطئ وغوص',
+                    bestSeason: 'طوال العام',
+                    rating: '4.8',
+                    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80',
+                    shortDesc: 'جنة الغواصين وعشاق الهدوء والبساطة حيث تعانق الجبال مياه البحر الأحمر الفيروزية.',
+                    fullDesc: 'تشتهر مدينة دهب بأجوائها البوهيمية الهادئة، وتضم أشهر مواقع الغوص والسنوركلينج في العالم مثل البلو هول واللاجونا، بالإضافة إلى رحلات السفاري في وادي قني.',
+                    highlights: ['الغوص في البلو هول', 'محمية أبو جالوم', 'اللاجونا', 'سفاري وادي الوشواش']
+                },
+                {
+                    id: 'siwa',
+                    title: 'واحة سيوة الساحرة',
+                    region: 'الصحراء الغربية',
+                    category: 'safari',
+                    categoryLabel: 'سفاري واستجمام',
+                    bestSeason: 'أكتوبر - أبريل',
+                    rating: '4.9',
+                    image: 'https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=800&q=80',
+                    shortDesc: 'واحة السلام والطبيعة البكر، تشتهر ببحيرات الملح الفيروزية وعيون المياه الكبريتية.',
+                    fullDesc: 'تقع واحة سيوة في قلب الصحراء الغربية وتتميز بثقافتها الأمازيغية الفريدة، قلعة شالي القديمة، عين كليوباترا، والسباحة في بحيرات الملح ذات الكثافة العالية.',
+                    highlights: ['بحيرات الملح', 'قلعة شالي الأثرية', 'سفاري بحر الرمال الأعظم', 'معبد الوحي']
+                },
+                {
+                    id: 'sharm',
+                    title: 'شرم الشيخ ومحمية رأس محمد',
+                    region: 'جنوب سيناء',
+                    category: 'beach',
+                    categoryLabel: 'شواطئ وغوص',
+                    bestSeason: 'طوال العام',
+                    rating: '4.8',
+                    image: 'https://images.unsplash.com/photo-1582672060674-bc2bd808a8b5?auto=format&fit=crop&w=800&q=80',
+                    shortDesc: 'مدينة السلام والمنتجعات الفاخرة والشعاب المرجانية النادرة.',
+                    fullDesc: 'تجمع شرم الشيخ بين المنتجعات العالمية والحياة البحرية المذهلة في محمية رأس محمد وجزيرة تيران، مع أجواء ليلية حيوية في خليج نعمة وسوهو سكوير.',
+                    highlights: ['محمية رأس محمد', 'رحلات اليخوت لجزيرة تيران', 'خليج نعمة', 'سفاري الصحراء']
+                },
+                {
+                    id: 'aswan',
+                    title: 'أسوان والقرية النوبية',
+                    region: 'صعيد مصر',
+                    category: 'safari',
+                    categoryLabel: 'سفاري واستجمام',
+                    bestSeason: 'أكتوبر - مارس',
+                    rating: '4.9',
+                    image: 'https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&q=80&w=800',
+                    shortDesc: 'دفء الشمس وجمال النيل الصافي وسط البيوت النوبية الملونة وكرم الضيافة الأصيل.',
+                    fullDesc: 'تتميز أسوان بطبيعتها الهادئة وجزرها النيلية الخضراء مثل جزيرة النباتات، ومعبد فيلة الساحر، وتجربة الإقامة في البيوت النوبية الملونة بغرب سهيل.',
+                    highlights: ['قرية غرب سهيل النوبية', 'معبد فيلة', 'معبد أبو سمبل', 'الإبحار بالفلوكة']
+                }
+            ],
+
+            regions: [
+                {
+                    id: 'cairo',
+                    name: 'القاهرة الكبرى',
+                    weather: '24°C مشمس ومعتدل',
+                    cities: 'القاهرة، الجيزة، سقارة، دهشور',
+                    description: 'قلب مصر النابض حيث تمتزج الحضارة الفرعونية مع العمارة الإسلامية الفاطمية والمملوكية في القاهرة التاريخية وخان الخليلي، بالإضافة إلى المتحف المصري الكبير.',
+                    activities: ['زيارة الأهرامات والمتحف الكبير', 'جولة في شارع المعز وخان الخليلي', 'عشاء على مركب نيلي']
+                },
+                {
+                    id: 'upper',
+                    name: 'صعيد مصر (الأقصر وأسوان)',
+                    weather: '27°C دافئ وجاف',
+                    cities: 'الأقصر، أسوان، أبو سمبل، قنا',
+                    description: 'مهد الحضارة المصرية القديمة على ضفاف النيل، حيث المعابد الضخمة، المقابر الملكية، والطبيعة النوبية الساحرة التي تمنحك استرخاءً لا مثيل له.',
+                    activities: ['رحلة كروز نيلي 5 نجوم', 'الطيران بالمنطاد فوق الأقصر', 'زيارة البيوت النوبية الملونة']
+                },
+                {
+                    id: 'redsea',
+                    name: 'البحر الأحمر وسيناء',
+                    weather: '28°C مثالي للسباحة',
+                    cities: 'شرم الشيخ، دهب، الغردقة، الجونة، مرسى علم',
+                    description: 'واحدة من أفضل وجهات الغوص والرياضات البحرية في العالم بفضل مياهها الكريستالية الصافية والشعاب المرجانية النادرة والمنتجعات العالمية.',
+                    activities: ['الغوص والسنوركلينج مع الدلافين', 'تسلق جبل سانت كاترين', 'رحلات اليخوت للجزر البحرية']
+                },
+                {
+                    id: 'desert',
+                    name: 'الصحراء الغربية والواحات',
+                    weather: '22°C سماء صافية للنجوم',
+                    cities: 'سيوة، الواحات البحرية، الفرافرة، الداخلة',
+                    description: 'عالم من السحر والهدوء يضم الصحراء البيضاء بتشكيلاتها الصخرية الفريدة، عيون المياه الساخنة، وبحيرات الملح العلاجية.',
+                    activities: ['التخييم تحت النجوم في الصحراء البيضاء', 'التزلج على الرمال', 'الاستشفاء في بحيرات سيوة']
+                },
+                {
+                    id: 'northcoast',
+                    name: 'الساحل الشمالي والإسكندرية',
+                    weather: '25°C نسيم البحر المتوسط',
+                    cities: 'الإسكندرية، العلمين الجديدة، مرسى مطروح',
+                    description: 'عروس البحر المتوسط بتاريخها اليوناني الروماني العريق، وشواطئ الساحل الشمالي ذات الرمال البيضاء الناعمة والمياه الفيروزية.',
+                    activities: ['زيارة مكتبة الإسكندرية وقلعة قايتباي', 'الاستجمام في شواطئ العلمين ومطروح', 'تجربة المأكولات البحرية الطازجة']
+                }
+            ],
+
+            hiddenGems: [
+                {
+                    title: 'وادي الحيتان - الفيوم',
+                    tag: 'موقع تراث عالمي (اليونسكو)',
+                    desc: 'متحف جيولوجي مفتوح في قلب الصحراء يضم هياكل متحجرة لحيتان عاشت قبل 40 مليون عام عندما كانت المنطقة مغطاة بالمحيط.',
+                    icon: 'fa-bone'
+                },
+                {
+                    title: 'محمية رأس محمد - سيناء',
+                    tag: 'جنة التنوع البيولوجي',
+                    desc: 'نقطة التقاء خليج السويس وخليج العقبة، تضم أكثر من 220 نوعاً من الشعاب المرجانية والبحيرة المسحورة التي يتغير لونها.',
+                    icon: 'fa-water'
+                },
+                {
+                    title: 'بحيرات الملح - سيوة',
+                    tag: 'سياحة استشفائية',
+                    desc: 'بحيرات ذات تركيز ملحي فائق يجعلك تطفو فوق الماء دون أي مجهود، مع خصائص علاجية مذهلة للبشرة والاسترخاء.',
+                    icon: 'fa-spa'
+                }
+            ]
+        };
+
+        /**
+         * ===================================================================
+         * القسم الثاني: تطبيق الموقع الرئيسي (App Controller)
+         * تنظيم الوظائف في كائن واحد يمنع تداخل المتغيرات ويسهل الصيانة
+         * ===================================================================
+         */
+        const App = {
+            savedIds: JSON.parse(localStorage.getItem('egypt_saved_places') || '[]'),
+
+            // تهيئة الموقع عند التحميل
+            init() {
+                this.renderDestinations('all');
+                this.renderRegions(0);
+                this.renderHiddenGems();
+                this.setupEventListeners();
+                this.updateSavedCounter();
+                this.generateTripPlan(); // توليد خطة افتراضية عند الفتح
+            },
+
+            // ربط الأحداث (Event Listeners)
+            setupEventListeners() {
+                // أزرار فلترة الوجهات
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-btn').forEach(b => {
+                            b.classList.remove('bg-nile', 'text-white');
+                            b.classList.add('bg-white', 'text-nile');
+                        });
+                        e.target.classList.remove('bg-white', 'text-nile');
+                        e.target.classList.add('bg-nile', 'text-white');
+                        this.renderDestinations(e.target.dataset.filter);
+                    });
+                });
+
+                // نموذج مخطط الرحلات
+                document.getElementById('trip-planner-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.generateTripPlan();
+                    this.showNotification('تم تحديث برنامج رحلتك بنجاح!');
+                });
+
+                // محول العملات اللحظي
+                const amountInput = document.getElementById('currency-amount');
+                const typeSelect = document.getElementById('currency-type');
+                const updateCurrency = () => {
+                    const amount = parseFloat(amountInput.value) || 0;
+                    const rate = parseFloat(typeSelect.value);
+                    const total = (amount * rate).toLocaleString('en-US', { maximumFractionDigits: 0 });
+                    document.getElementById('currency-result').textContent = total;
+                };
+                amountInput.addEventListener('input', updateCurrency);
+                typeSelect.addEventListener('change', updateCurrency);
+            },
+
+            // الفلترة السريعة من القسم الرئيسي مع التمرير السلس
+            filterFromHero(category) {
+                const targetBtn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+                if (targetBtn) targetBtn.click();
+                document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+            },
+
+            // عرض بطاقات الوجهات السياحية
+            renderDestinations(filter) {
+                const grid = document.getElementById('destinations-grid');
+                const filtered = filter === 'all' 
+                    ? SITE_DATA.destinations 
+                    : SITE_DATA.destinations.filter(d => d.category === filter);
+
+                grid.innerHTML = filtered.map(dest => {
+                    const isSaved = this.savedIds.includes(dest.id);
+                    return `
+                        <article class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm card-hover flex flex-col">
+                            <div class="relative h-60 overflow-hidden bg-nile">
+                                <img src="${dest.image}" alt="${dest.title}" 
+                                     onerror="this.src='https://placehold.co/800x500/0F2942/D4AF37?text=${encodeURIComponent(dest.title)}'"
+                                     class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                                <span class="absolute top-4 right-4 bg-nile/85 backdrop-blur-md text-gold text-xs font-bold px-3.5 py-1.5 rounded-full">
+                                    ${dest.region}
+                                </span>
+                                <button onclick="App.toggleSavePlace('${dest.id}')" 
+                                        class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow transition"
+                                        title="حفظ في خطتي">
+                                    <i class="fa-${isSaved ? 'solid text-gold' : 'regular text-nile'} fa-bookmark"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="p-6 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-center text-xs text-gray-500 mb-2">
+                                        <span class="text-turquoise font-bold">${dest.categoryLabel}</span>
+                                        <span><i class="fa-solid fa-star text-gold"></i> ${dest.rating}</span>
+                                    </div>
+                                    <h3 class="text-xl font-extrabold text-nile mb-2">${dest.title}</h3>
+                                    <p class="text-gray-600 text-sm leading-relaxed mb-4">${dest.shortDesc}</p>
+                                </div>
+
+                                <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+                                    <span class="text-xs text-gray-500"><i class="fa-regular fa-calendar ml-1 text-gold"></i>${dest.bestSeason}</span>
+                                    <button onclick="App.openDestinationModal('${dest.id}')" class="text-nile font-bold text-sm hover:text-turquoise transition flex items-center gap-1">
+                                        <span>استكشف المزيد</span>
+                                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            },
+
+            // عرض أقاليم مصر التفاعلية
+            renderRegions(activeIndex) {
+                const tabsContainer = document.getElementById('region-tabs');
+                const displayContainer = document.getElementById('region-display');
+
+                tabsContainer.innerHTML = SITE_DATA.regions.map((reg, idx) => `
+                    <button onclick="App.renderRegions(${idx})" 
+                            class="px-5 py-2.5 rounded-xl font-bold text-sm transition ${idx === activeIndex ? 'bg-gold text-nile shadow-lg' : 'bg-white/10 text-white hover:bg-white/20'}">
+                        ${reg.name}
+                    </button>
+                `).join('');
+
+                const current = SITE_DATA.regions[activeIndex];
+                displayContainer.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                        <div class="lg:col-span-2 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-turquoise/20 text-turquoise-light text-xs font-bold">
+                                <i class="fa-solid fa-sun"></i>
+                                <span>الطقس السائد: ${current.weather}</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${current.name}</h3>
+                            <p class="text-gray-300 leading-relaxed">${current.description}</p>
+                            <p class="text-sm text-gold"><strong>أبرز المدن:</strong> ${current.cities}</p>
+                        </div>
+                        <div class="bg-nile-dark/70 p-6 rounded-2xl border border-white/10">
+                            <h4 class="font-bold text-gold mb-4 text-sm">أهم الأنشطة المقترحة:</h4>
+                            <ul class="space-y-3 text-sm text-gray-200">
+                                ${current.activities.map(act => `
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-turquoise-light mt-1"></i>
+                                        <span>${act}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // عرض كنوز مصر الخفية
+            renderHiddenGems() {
+                const container = document.getElementById('hidden-gems-grid');
+                container.innerHTML = SITE_DATA.hiddenGems.map(gem => `
+                    <div class="p-7 rounded-3xl bg-white border border-gray-100 shadow-sm card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-nile text-gold flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid ${gem.icon}"></i>
+                        </div>
+                        <span class="text-xs font-bold text-turquoise block mb-1">${gem.tag}</span>
+                        <h3 class="text-xl font-extrabold text-nile mb-3">${gem.title}</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">${gem.desc}</p>
+                    </div>
+                `).join('');
+            },
+
+            // توليد برنامج رحلة ذكي بناءً على مدخلات المستخدم
+            generateTripPlan() {
+                const duration = parseInt(document.getElementById('plan-duration').value);
+                const style = document.getElementById('plan-style').value;
+                const budget = document.getElementById('plan-budget').value;
+
+                // حساب التكلفة التقديرية بالدولار
+                const dailyRates = { budget: 65, standard: 140, luxury: 350 };
+                const estimatedCost = duration * dailyRates[budget];
+
+                // قوالب البرامج السياحية
+                const itineraries = {
+                    historical: [
+                        'اليوم 1: الوصول إلى القاهرة، زيارة أهرامات الجيزة وأبو الهول وعرض الصوت والضوء.',
+                        'اليوم 2: جولة في المتحف المصري الكبير والقاهرة التاريخية (شارع المعز وخان الخليلي).',
+                        'اليوم 3: السفر إلى الأقصر، زيارة معابد الكرنك ومعبد الأقصر عند الغروب.',
+                        'اليوم 4: رحلة المنطاد الطائر صباحاً، ثم زيارة وادي الملوك ومعبد حتشبسوت.',
+                        'اليوم 5: الإبحار نحو أسوان وزيارة معبد فيلة والقرية النوبية الملونة.',
+                        'اليوم 6: رحلة صباحية إلى معبد أبو سمبل العظيم والعودة للنيل.',
+                        'اليوم 7: جولة بالفلوكة في نيل أسوان والعودة إلى القاهرة للمغادرة.'
+                    ],
+                    beach: [
+                        'اليوم 1: الوصول إلى شرم الشيخ والاسترخاء على شواطئ خليج نعمة.',
+                        'اليوم 2: رحلة بحرية باليخت إلى محمية رأس محمد لممارسة الغوص والسنوركلينج.',
+                        'اليوم 3: الانتقال إلى مدينة دهب الساحرة والاستمتاع بأجواء الممشى السياحي.',
+                        'اليوم 4: مغامرة الغوص في البلو هول وزيارة محمية أبو جالوم.',
+                        'اليوم 5: رحلة سفاري بالبيتش باجي في وادي قني وعشاء بدوي تحت النجوم.',
+                        'اليوم 6: يوم حر للاسترخاء في اللاجونا أو ممارسة ركوب الأمواج.',
+                        'اليوم 7: التسوق لشراء الهدايا التذكارية والاستعداد للمغادرة.'
+                    ],
+                    mixed: [
+                        'اليوم 1: الوصول إلى القاهرة وزيارة أهرامات الجيزة وأبو الهول.',
+                        'اليوم 2: جولة ثقافية في المتحف المصري الكبير وخان الخليلي.',
+                        'اليوم 3: الطيران إلى الأقصر واستكشاف معابد الكرنك ووادي الملوك.',
+                        'اليوم 4: الانتقال براً إلى البحر الأحمر (الغردقة أو الجونة) للاستجمام.',
+                        'اليوم 5: رحلة بحرية إلى جزيرة الجفتون والسباحة وسط الشعاب المرجانية.',
+                        'اليوم 6: سفاري صحراوي ومشاهدة الغروب في جبال البحر الأحمر.',
+                        'اليوم 7: صباح هادئ على الشاطئ ثم العودة إلى القاهرة للمغادرة.'
+                    ]
+                };
+
+                const selectedDays = itineraries[style].slice(0, duration);
+
+                document.getElementById('planner-result').innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-4 pb-5 mb-6 border-b border-gray-200">
+                        <div>
+                            <span class="text-xs font-bold text-turquoise uppercase">البرنامج المقترح لك</span>
+                            <h3 class="text-2xl font-extrabold text-nile">رحلة مصر لمدة ${duration} أيام</h3>
+                        </div>
+                        <div class="bg-nile text-white px-4 py-2.5 rounded-2xl text-center">
+                            <span class="text-xs text-gray-300 block">التكلفة التقديرية للفرد</span>
+                            <strong class="text-gold text-xl font-extrabold">$${estimatedCost}</strong>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mb-6">
+                        ${selectedDays.map(day => `
+                            <div class="p-3.5 rounded-xl bg-white border border-gray-200/80 flex items-start gap-3 shadow-sm">
+                                <span class="w-6 h-6 rounded-full bg-gold/20 text-nile font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <p class="text-sm text-gray-700 font-medium leading-relaxed">${day}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="App.showNotification('تم نسخ برنامج الرحلة! يمكنك مشاركته مع أصدقائك.')" class="px-5 py-2.5 rounded-xl bg-nile text-white text-sm font-bold hover:bg-nile-light transition">
+                            <i class="fa-solid fa-share-nodes ml-1 text-gold"></i> مشاركة الخطة
+                        </button>
+                        <span class="text-xs text-gray-500 self-center">* الأسعار تقديرية وتشمل الإقامة والتنقلات الداخلية.</span>
+                    </div>
+                `;
+            },
+
+            // فتح نافذة تفاصيل الوجهة
+            openDestinationModal(id) {
+                const dest = SITE_DATA.destinations.find(d => d.id === id);
+                if (!dest) return;
+
+                const isSaved = this.savedIds.includes(dest.id);
+                document.getElementById('modal-content').innerHTML = `
+                    <div class="relative h-64 bg-nile">
+                        <img src="${dest.image}" alt="${dest.title}" class="w-full h-full object-cover">
+                        <button onclick="App.closeDestinationModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/60 text-white text-xl flex items-center justify-center hover:bg-black transition">&times;</button>
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-nile to-transparent p-6">
+                            <span class="text-gold text-xs font-bold">${dest.region} • ${dest.categoryLabel}</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">${dest.title}</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-5">
+                        <p class="text-gray-700 leading-relaxed">${dest.fullDesc}</p>
+                        <div>
+                            <h4 class="font-bold text-nile text-sm mb-2">أبرز التجارب والأنشطة:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${dest.highlights.map(h => `<span class="px-3 py-1 rounded-lg bg-ivory border border-gray-200 text-xs font-bold text-nile">${h}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <button onclick="App.toggleSavePlace('${dest.id}'); App.openDestinationModal('${dest.id}')" 
+                                    class="px-6 py-3 rounded-xl font-bold text-sm transition ${isSaved ? 'bg-turquoise text-white' : 'bg-gold text-nile hover:bg-gold-hover'}">
+                                <i class="fa-solid fa-bookmark ml-1"></i>
+                                ${isSaved ? 'محفوظ في قائمتك' : 'أضف إلى وجهاتي المفضلة'}
+                            </button>
+                            <button onclick="App.closeDestinationModal()" class="px-5 py-3 rounded-xl bg-gray-100 text-gray-700 font-bold text-sm hover:bg-gray-200">إغلاق</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('destination-modal').classList.remove('hidden');
+            },
+
+            closeDestinationModal() {
+                document.getElementById('destination-modal').classList.add('hidden');
+            },
+
+            // حفظ / إزالة وجهة في المفضلة (LocalStorage)
+            toggleSavePlace(id) {
+                if (this.savedIds.includes(id)) {
+                    this.savedIds = this.savedIds.filter(item => item !== id);
+                    this.showNotification('تمت إزالة الوجهة من قائمة المفضلة');
+                } else {
+                    this.savedIds.push(id);
+                    this.showNotification('تم حفظ الوجهة في قائمتك بنجاح!');
+                }
+                localStorage.setItem('egypt_saved_places', JSON.stringify(this.savedIds));
+                this.updateSavedCounter();
+                
+                // إعادة رسم البطاقات لتحديث أيقونة الحفظ
+                const activeFilter = document.querySelector('.filter-btn.bg-nile')?.dataset.filter || 'all';
+                this.renderDestinations(activeFilter);
+            },
+
+            updateSavedCounter() {
+                document.getElementById('saved-count').textContent = this.savedIds.length;
+            },
+
+            toggleSavedModal() {
+                const modal = document.getElementById('saved-modal');
+                const list = document.getElementById('saved-list');
+                
+                if (modal.classList.contains('hidden')) {
+                    if (this.savedIds.length === 0) {
+                        list.innerHTML = `<p class="text-center text-gray-500 py-8">لم تقم بحفظ أي وجهات بعد. اضغط على أيقونة الحفظ فوق أي وجهة لإضافتها هنا!</p>`;
+                    } else {
+                        list.innerHTML = this.savedIds.map(id => {
+                            const dest = SITE_DATA.destinations.find(d => d.id === id);
+                            if (!dest) return '';
+                            return `
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-ivory border border-gray-200">
+                                    <div>
+                                        <h4 class="font-bold text-nile text-sm">${dest.title}</h4>
+                                        <span class="text-xs text-gray-500">${dest.region}</span>
+                                    </div>
+                                    <button onclick="App.toggleSavePlace('${dest.id}'); App.toggleSavedModal(); App.toggleSavedModal();" class="text-red-500 hover:text-red-700 text-sm px-2">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                    modal.classList.remove('hidden');
+                } else {
+                    modal.classList.add('hidden');
+                }
+            },
+
+            toggleMobileMenu() {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            },
+
+            showNotification(msg) {
+                const toast = document.getElementById('toast-notification');
+                document.getElementById('toast-message').textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(this.toastTimer);
+                this.toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+            }
+        };
+
+        // تشغيل التطبيق عند اكتمال تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => App.init());
+    </script>
+</body>
+</html>
